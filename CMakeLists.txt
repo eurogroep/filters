@@ -31,42 +31,37 @@ target_include_directories(real_time_circular_buffer INTERFACE
 # Plugins
 add_library(mean SHARED src/mean.cpp)
 target_link_libraries(mean
-  real_time_circular_buffer)
-ament_target_dependencies(mean
-  "pluginlib"
-  "rclcpp"
+  real_time_circular_buffer
+  pluginlib::pluginlib
+  rclcpp::rclcpp
 )
 
 add_library(params SHARED src/test_params.cpp)
 target_link_libraries(params
-  real_time_circular_buffer)
-ament_target_dependencies(params
-  "pluginlib"
-  "rclcpp"
+  real_time_circular_buffer
+  pluginlib::pluginlib
+  rclcpp::rclcpp
 )
 
 add_library(increment SHARED src/increment.cpp)
 target_link_libraries(increment
-  real_time_circular_buffer)
-ament_target_dependencies(increment
-  "pluginlib"
-  "rclcpp"
+  real_time_circular_buffer
+  pluginlib::pluginlib
+  rclcpp::rclcpp
 )
 
 add_library(median SHARED src/median.cpp)
 target_link_libraries(median
-  real_time_circular_buffer)
-ament_target_dependencies(median
-  "pluginlib"
-  "rclcpp"
+  real_time_circular_buffer
+  pluginlib::pluginlib
+  rclcpp::rclcpp
 )
 
 add_library(transfer_function SHARED src/transfer_function.cpp)
 target_link_libraries(transfer_function
-  real_time_circular_buffer)
-ament_target_dependencies(transfer_function
-  "pluginlib"
-  "rclcpp"
+  real_time_circular_buffer
+  pluginlib::pluginlib
+  rclcpp::rclcpp
 )
 
 if(BUILD_TESTING)
@@ -141,9 +136,9 @@ if(BUILD_TESTING)
   foreach(test_plugin_target IN LISTS test_plugin_targets)
     add_dependencies(chain_test "copy_${test_plugin_target}_for_testing")
   endforeach()
-  ament_target_dependencies(chain_test
-    "rclcpp"
-    "pluginlib"
+  target_link_libraries(chain_test
+    rclcpp::rclcpp
+    pluginlib::pluginlib
   )
 endif()
 
